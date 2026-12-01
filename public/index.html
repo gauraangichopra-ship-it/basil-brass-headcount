@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount Desk · Basil & Brass</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f3a2e'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='%23d4a94f' font-family='Georgia' font-weight='700'>B&amp;B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Headcount Desk home">
+    <span class="mark">B<i>&amp;</i>B</span>
+    <span class="brand-text"><b>Headcount Desk</b><small>Basil &amp; Brass · Pune</small></span>
+  </a>
+  <div class="top-pills" id="pills"></div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <button class="btn primary block" id="newBtn">+ New event</button>
+    <h4>Events</h4>
+    <nav id="runList" class="run-list"></nav>
+  </aside>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

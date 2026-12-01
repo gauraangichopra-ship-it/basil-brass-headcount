@@ -1,0 +1,25 @@
+{
+  "name": "basil-brass-headcount",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basil & Brass headcount desk: upload a guest list, get a reliable headcount and dietary summary by email.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "samples": "node scripts/make-samples.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-live.js",
+    "testcase": "node scripts/test-case.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "exceljs": "^4.4.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.1",
+    "nodemailer": "^10.6.2"
+  }
+}

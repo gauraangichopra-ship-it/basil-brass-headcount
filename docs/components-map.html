@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Basil & Brass Headcount Components Map</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1c2541; width: 2100px; padding: 36px 30px 28px; }
+  h1 { text-align: center; font-size: 38px; font-weight: 800; color: #14213d; letter-spacing: -.3px; }
+  .sub { text-align: center; color: #5b6475; font-size: 18px; margin: 8px auto 26px; max-width: 1600px; line-height: 1.45; }
+  .wrap { border-radius: 14px; overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 200px repeat(5, 1fr) 1.2fr; }
+  .head { background: #16213e; color: #fff; font-weight: 700; font-size: 22px; text-align: center; padding: 22px 0; border-right: 1px solid #26335a; }
+  .actor { background: #16213e; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 14px; border-top: 1px solid #26335a; }
+  .actor b { font-size: 22px; } .actor span { font-size: 15px; color: #c9cfdd; margin-top: 4px; }
+  .cell { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 20px 14px; min-height: 170px; border-left: 1px solid rgba(0,0,0,.04); }
+  .l1 .cell { background: #ecf1fd; } .l2 .cell { background: #fffaea; } .l3 .cell { background: #ebf7ee; } .l4 .cell { background: #fdeef3; } .l5 .cell { background: #f1effb; }
+  .row { display: contents; }
+  .box { width: 100%; border: 2.5px solid; border-radius: 10px; padding: 13px; text-align: center; font-size: 15px; line-height: 1.45; background: #fff; position: relative; }
+  .box h3 { font-size: 17px; margin-bottom: 5px; }
+  .n { position: absolute; top: -12px; left: -10px; background: #14213d; color: #fff; font-size: 13px; font-weight: 800; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+  .idea { position: absolute; top: -11px; right: -8px; background: #e0458c; color: #fff; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 20px; letter-spacing: .4px; }
+  .purple { border-color: #7c6be0; background: #efedfd; } .blue { border-color: #4a7fe0; background: #eaf1fd; }
+  .green { border-color: #4caf6a; background: #e9f6ec; } .orange { border-color: #f0a830; background: #fff6e3; }
+  .pink { border-color: #e0458c; background: #fdeaf3; } .salmon { border-color: #e8604c; background: #fde9e5; }
+  .gate { border-color: #0f3d2e; background: #123f30; color: #fff; } .gate i { color: #cfe8dc; }
+  .red { border-color: #c53030; background: #fff0f0; }
+  .cut { border: 2px dashed #c53030; background: #fff0f0; color: #8f1f1f; font-size: 13.5px; padding: 8px 10px; margin-top: 8px; border-radius: 7px; }
+  .note { font-size: 13.5px; color: #3d4559; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.18); }
+  i { color: #3d4559; } code { font-family: Menlo, monospace; font-size: 13px; background: rgba(0,0,0,.06); padding: 0 4px; border-radius: 3px; }
+  .legend { display: flex; justify-content: center; gap: 30px; margin-top: 18px; font-size: 16px; color: #3d4559; align-items: center; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; } .sw { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
+  .flow { margin: 20px auto 0; max-width: 1900px; font-size: 16px; color: #2a3350; line-height: 1.6; background: #f6f7fb; border-radius: 10px; padding: 14px 20px; }
+</style>
+</head>
+<body>
+<h1>Basil &amp; Brass Headcount Desk: Components Map</h1>
+<p class="sub">The host uploads one Excel file and gets one email back with a count they can trust. <b>Code chases, counts and seats. The AI only reads what guests wrote. The host is the only one who talks to the caterer.</b> Every number in the report links back to the guest's own sentence.</p>
+
+<div class="wrap"><div class="grid">
+  <div class="head">Actor</div><div class="head">Trigger</div><div class="head">Input</div><div class="head">Context</div><div class="head">Processing</div><div class="head">AI</div><div class="head">Output</div>
+
+  <!-- Host -->
+  <div class="row l1">
+    <div class="actor"><b>Event host</b><span>(Basil &amp; Brass executive / client host)</span></div>
+    <div class="cell"><div class="box purple"><span class="n">1</span><h3>Uploads the roster</h3>one <b>.xlsx</b> per event (Guests sheet + Event sheet) · drag &amp; drop on the desk · or tries a <b>rehearsal</b> first</div></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell">
+      <div class="box gate"><span class="n">9</span><h3>🔒 Host's calls</h3><b><code>[EV-01] Final headcount</code></b>: one line per guest <code>G001 | ATTENDING | 2</code>, the total and the dietary counts → <b>the host forwards it to the caterer</b><div class="note" style="color:#cfe8dc;border-color:rgba(255,255,255,.25)"><b><code>ESCALATION [G004]</code></b>, one per silent VIP, sent the moment the window closes, with the seats left if the host adds them · "declined, then said yes" flags</div></div>
+      <div class="box salmon"><h3>Live desk</h3>countdown · seat meter · every guest's status with <i>"what they said → what we understood"</i> · the full outbox · activity log</div>
+    </div>
+  </div>
+
+  <!-- System -->
+  <div class="row l2">
+    <div class="actor"><b>System</b><span>(Node server · runs every few seconds · JSON event log)</span></div>
+    <div class="cell"><div class="box purple"><h3>Scheduler tick</h3>every few seconds: due reminders? window closed? <b>new mail in the inbox?</b></div></div>
+    <div class="cell"><div class="box blue"><span class="n">2</span><span class="idea">IDEA</span><h3>Preflight gate</h3>sheets found by their <b>headers, not names</b> · empty list, missing or bad emails, duplicate IDs or emails, no host email, capacity ≤ 0, reminder later than the window → <b>quarantined</b>: the host gets a plain list of what's wrong and <b>no guest is emailed</b></div></div>
+    <div class="cell"><div class="box green"><h3>Contact policy (rules in code)</h3>1 invite · reminders after the event's gap, <b>2 at most</b> · 1 clarification · <b>declined or "leave me alone" = never emailed again</b> · capacity counts plus-ones · VIPs first, then in reply order
+      <div class="cut"><b>✂ CUT:</b> no caterer contact, no WhatsApp/SMS, no seating plan, no login in v1</div></div></div>
+    <div class="cell">
+      <div class="box green"><span class="n">3</span><h3>Guest state machine</h3>invited → reminded → replied (yes / no / unclear) → clarified → final · <b>each reply is an event in a log</b>, so the count can always be rebuilt from scratch</div>
+      <div class="box green"><span class="n">6</span><span class="idea">IDEA</span><h3>Seat ledger (deterministic)</h3>sorts VIPs first, then reply time · <b>a party gets all its seats or none</b> · whoever doesn't fit is waitlisted · when someone declines, the <b>next in line is promoted</b> before close</div>
+      <div class="box green"><span class="n">8</span><h3>Window close</h3>freezes the ledger · unclear after a clarification → not attending · silent VIP → not counted + escalation · tells waitlisted guests · builds the report</div>
+    </div>
+    <div class="cell"></div>
+    <div class="cell"><div class="box red"><span class="n">4</span><span class="idea">IDEA</span><h3>Outbound firewall</h3>every email passes one gate: <b>recipient must be on the roster or the host</b> (the caterer can never be reached) · policy re-checked at send time · <code>[EV-01]</code> stamped on every subject · <b>dedupe key</b>, so a crash never double-sends</div></div>
+  </div>
+
+  <!-- AI -->
+  <div class="row l3">
+    <div class="actor"><b>AI reader</b><span>(Gemini Flash-Lite · rules fallback)</span></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"><div class="box pink"><span class="n">5</span><span class="idea">IDEA</span><h3>Dual reader</h3>reads the newest part of the reply (quoted history removed) → <b>coming? how many with them? dietary? stop emailing?</b> plus the exact <b>evidence quote</b><div class="note"><b>AI and rules both read it.</b> If either sees "leave me alone", emailing stops. If they disagree on yes/no, the reply is treated as unclear and gets a clarifying question. No AI key → rules only. The AI never counts or seats.</div></div></div>
+    <div class="cell"></div>
+  </div>
+
+  <!-- Guests -->
+  <div class="row l4">
+    <div class="actor"><b>Guests</b><span>(email only)</span></div>
+    <div class="cell"><div class="box purple"><h3>Reply in their own words</h3><i>"will bring my wife"</i> · <i>"maybe, let me check"</i> · <i>"we're both veg"</i> · <i>"please stop emailing"</i></div></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"><div class="box blue"><span class="n">7</span><span class="idea">IDEA</span><h3>Read-back receipt</h3>"Got it: you + 1, 1 vegetarian. Reply if that's wrong." → <b>the guest corrects a misread before the caterer sees it</b> · clarifying question if unclear · waitlist notice that says plainly <b>"you do not have a seat yet"</b></div></div>
+  </div>
+
+  <!-- Mailbox -->
+  <div class="row l5">
+    <div class="actor"><b>Mailbox</b><span>(Gmail SMTP + IMAP · or the built-in rehearsal mailbox)</span></div>
+    <div class="cell"></div>
+    <div class="cell"><div class="box orange"><h3>Inbound matcher</h3>matches the sender's email to a guest, falls back to <code>[EV-01] … (G012)</code> in the subject · unknown senders are logged, never counted</div></div>
+    <div class="cell"></div>
+    <div class="cell"><div class="box orange"><span class="idea">IDEA</span><h3>Rehearsal mode</h3>a built-in mailbox plus a <b>time-warp clock</b> (1 sec = 1 min): the host types replies as guests and watches the full flow in minutes before a real send</div></div>
+    <div class="cell"></div>
+    <div class="cell"><div class="box orange"><h3>Sent from one Basil &amp; Brass inbox</h3>replies come back to the same inbox, threaded by <code>[EV-01]</code></div></div>
+  </div>
+</div></div>
+
+<div class="legend">
+  <span><i class="sw" style="background:#7c6be0"></i>Trigger</span><span><i class="sw" style="background:#4a7fe0"></i>Input / guest-facing</span><span><i class="sw" style="background:#4caf6a"></i>Rules in code</span><span><i class="sw" style="background:#e0458c"></i>AI (reads only)</span><span><i class="sw" style="background:#c53030"></i>Safety gate</span><span><i class="sw" style="background:#123f30"></i>Human decision</span><span><i class="sw" style="background:#e0458c;border-radius:10px"></i>IDEA = beyond the brief</span>
+</div>
+<div class="flow"><b>Flow:</b> 1 upload → 2 preflight (stop here if broken) → 3 invites go out through 4 the firewall → guests reply → 5 dual reader → 3 state update → 6 seat ledger → 7 read-back / clarify / reminder (all through 4) → 8 window closes → 9 the host gets the final count and any escalations and forwards the count to the caterer.</div>
+</body>
+</html>
