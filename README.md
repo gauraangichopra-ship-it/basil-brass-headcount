@@ -22,10 +22,14 @@ npm run testcase     # test case EV-07: plays 10 guests on a running desk, 33 ch
 It starts in **rehearsal mode**: emails stay inside the app, you reply as guests from the guest drawer, and the clock can run at 60× or 300× or jump straight to the next reminder or the close.
 
 ## Going live (real email)
+The deployed desk uses **Resend** and is tested end to end: invites, reminders, read-backs, escalations and the final headcount are delivered, and guest replies come back and are read automatically.
+
 Copy `.env.example` to `.env`, then set:
-- `MAIL_MODE=gmail`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` (a Basil & Brass Gmail account with an App Password). The desk sends over SMTP and reads replies over IMAP every 30 seconds.
-- `TEST_RECIPIENT_EMAIL` for a first dry run: every email goes to that one inbox instead of the guests.
+- `MAIL_MODE=resend`, `RESEND_API_KEY`, and `RESEND_REPLY_TO` = any name at your Resend receiving address (Resend → Emails → Receiving, e.g. `rsvp@xxxx.resend.app`). Every email carries it as reply-to; the desk reads that inbox every 20 seconds and matches each reply by sender email or the `(ref G001)` in the subject.
+- `TEST_RECIPIENT_EMAIL`: every email goes to that one inbox instead of the guests. Needed with Resend's test sender (`onboarding@resend.dev`), which only delivers to your Resend account's email. To email real guests, verify your own domain in Resend and set `RESEND_FROM`.
 - `GEMINI_API_KEY` to add the AI reader. Without it, the rule reader works alone.
+- Alternative: `MAIL_MODE=gmail` with `GMAIL_USER` + `GMAIL_APP_PASSWORD` (SMTP to send, IMAP to read replies).
+- `npm run check -- --send` checks the setup and emails one test message.
 
 ## Deployed (Vercel)
 - URL: https://basil-brass-headcount-omega.vercel.app (open to anyone with the link, no sign-in).
